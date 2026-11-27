@@ -1,0 +1,22 @@
+`ifndef CTRL_CODES_SVH
+`define CTRL_CODES_SVH
+
+`define NOP_CTRL_CODE      12'b0_0_0_00_0_0_0_0000
+`define ADD_CTRL_CODE      12'b0_0_0_00_0_1_0_0010
+`define SUB_CTRL_CODE      12'b0_0_0_00_0_1_0_0110
+`define MUL_CTRL_CODE      12'b0_0_0_00_0_1_1_1001
+`define DIV_CTRL_CODE      12'b0_0_0_00_0_1_0_1010
+`define CMPGE_CTRL_CODE    12'b0_0_0_00_0_1_0_0011
+`define RSHFT_CTRL_CODE    12'b0_1_0_00_0_1_0_0100
+`define LSHFT_CTRL_CODE    12'b0_1_0_00_0_1_0_0101
+`define AND_CTRL_CODE      12'b0_0_0_00_0_1_0_0000
+`define OR_CTRL_CODE       12'b0_0_0_00_0_1_0_0001
+`define XOR_CTRL_CODE      12'b0_0_0_00_0_1_0_1000
+`define LD_CTRL_CODE       12'b0_0_0_01_0_1_0_0000
+`define SET_CNST_CTRL_CODE 12'b0_1_0_10_0_1_0_0000
+`define ST_CTRL_CODE       12'b0_0_0_00_1_0_0_0000
+`define BNZ_CTRL_CODE      12'b1_0_0_00_0_0_0_0000
+`define READY_CTRL_CODE    12'b0_0_0_00_0_0_0_0000
+`define DEFAULT_CTRL_CODE  12'b0_0_0_00_0_0_0_0000
+
+`endif
