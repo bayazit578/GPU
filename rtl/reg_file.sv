@@ -1,6 +1,6 @@
-`include "gpu_params.sv"
+`include "gpu_params.svh"
 
-reg_file (
+module reg_file (
   input logic clk,
 
   input logic [`REG_ADDR_WIDTH - 1:0] ra0,

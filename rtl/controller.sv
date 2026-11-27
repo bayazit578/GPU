@@ -3,7 +3,7 @@
 
 module controller (
   input logic [`OPCODE_WIDTH - 1:0] op,
-  input logic                       zf,       // zero_flag
+  input logic                       src0_zero, // zero_flag
 
   output logic       alu_src, // second operand of alu (imm/reg)
   output logic       ip_src,  // ip+2 or target addr
@@ -53,6 +53,6 @@ module controller (
     endcase
   end
 
-  assign ip_src = branch & zf;
+  assign ip_src = branch & ~src0_zero;
 
 endmodule

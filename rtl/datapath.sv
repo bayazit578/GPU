@@ -2,17 +2,15 @@
 
 module datapath (
   input logic clk,
-  input logic reset,
+  input logic rst,
 
   input logic [1:0] res_src,
   input logic       ip_src,
-  input logic       ip_en,
-  input logic       ip_reset,
   input logic       reg_write,
   input logic       alu_src,
   input logic [3:0] alu_control,
 
-  output logic zf,
+  output logic src0_zero,
 
   output logic [ 3:0] ip,
   input  logic [15:0] instr,
@@ -25,11 +23,11 @@ module datapath (
 );
 
   // ip logic 
-  logic ip_plus1, ip_target;
+  logic ip_plus1, ip_target, ip_next;
 
-  always_ff @(posedge clk, posedge arst) begin
-    if (arst) ip <= 0;
-    else      ip <= ip_next;
+  always_ff @(posedge clk) begin
+    if (rst) ip <= 0;
+    else     ip <= ip_next;
   end
 
   assign ip_plus1 = ip + `IP_WIDTH'b1;
@@ -63,5 +61,30 @@ module datapath (
     .we0 (reg_write),
     .we1 (reg_write_hi)
   );
+
+
+  // alu logic
+  logic shift_imm;
+  assign shift_imm = {{(`REG_WIDTH - 3){1'b0}}, instr[6:4]};
+
+  logic [`ALU_WIDTH - 1:0] alu_b;
+  assign alu_b = alu_src ? src1_data : shift_imm;
+
+  logic [2 * `ALU_WIDTH - 1:0] alu_res;
+
+  alu u_alu (
+    .a    (src0_data  ),
+    .b    (alu_b      ),
+    .func (alu_control),
+    .res  (alu_res    ),
+
+    .nf (), // excessive for the given architecture
+    .zf (),
+    .cf (),
+    .vf ()
+  );
+
+  // branch logic
+  assign src0_zero = (src0_data == '0);
 
 endmodule
